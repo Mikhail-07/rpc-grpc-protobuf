@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+// Определение термина
+message Term {
+  int32 id = 1;
+  string keyword = 2;
+  string description = 3;
+}
+
+// Запрос на получение термина по ключевому слову
+message GetTermRequest {
+  string keyword = 1;
+}
+
+// Ответ с термином
+message GetTermResponse {
+  Term term = 1;
+}
+
+// Запрос на получение списка всех терминов
+message ListTermsRequest {
+}
+
+// Ответ со списком терминов
+message ListTermsResponse {
+  repeated Term terms = 1;
+}
+
+// Запрос на поиск терминов
+message SearchTermsRequest {
+  string query = 1;
+}
+
+// Ответ с найденными терминами
+message SearchTermsResponse {
+  repeated Term terms = 1;
+}
+
+// Запрос на добавление термина
+message AddTermRequest {
+  string keyword = 1;
+  string description = 2;
+}
+
+// Ответ после добавления термина
+message AddTermResponse {
+  Term term = 1;
+  bool success = 2;
+}
+
+// Сервис для работы с глоссарием
+service GlossaryService {
+  // Получить термин по ключевому слову
+  rpc GetTerm (GetTermRequest) returns (GetTermResponse);
+  
+  // Получить список всех терминов
+  rpc ListTerms (ListTermsRequest) returns (ListTermsResponse);
+  
+  // Поиск терминов по запросу
+  rpc SearchTerms (SearchTermsRequest) returns (SearchTermsResponse);
+  
+  // Добавить новый термин
+  rpc AddTerm (AddTermRequest) returns (AddTermResponse);
+}
+
+
